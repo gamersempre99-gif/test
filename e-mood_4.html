@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EMood - A tendência que virou realidade</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --accent:#1a6fd4;
+  --accent-dark:#1558b0;
+  --accent-light:#e8f1fb;
+  --black:#111111;
+  --white:#ffffff;
+  --gray-bg:#f5f5f0;
+  --gray-mid:#e8e8e0;
+  --text:#1a1a1a;
+  --text-muted:#777;
+  --wa:#25D366;
+  --wa-dark:#1ebe57;
+}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',sans-serif;color:var(--text);background:#fff;overflow-x:hidden}
+a{text-decoration:none;color:inherit}
+img{display:block}
+
+/* NAVBAR */
+#navbar{
+  position:fixed;top:0;left:0;right:0;z-index:1000;
+  background:rgba(255,255,255,0.97);backdrop-filter:blur(12px);
+  -webkit-backdrop-filter:blur(12px);
+  border-bottom:1px solid rgba(0,0,0,0.06);
+  height:70px;display:flex;align-items:center;
+  padding:0 40px;gap:32px;
+  transition:box-shadow .3s;
+}
+.nav-logo-text{font-size:1.5rem;font-weight:900;letter-spacing:-1.5px;color:#111}
+.nav-logo-text em{color:var(--accent);font-style:normal}
+.nav-links{display:flex;gap:26px;list-style:none}
+.nav-links a{font-size:0.875rem;font-weight:500;color:#444;transition:color .2s;white-space:nowrap}
+.nav-links a:hover{color:var(--accent)}
+.nav-right{margin-left:auto;display:flex;align-items:center}
+.btn-wa-nav{
+  display:flex;align-items:center;gap:8px;
+  background:var(--wa);color:#fff;border:none;
+  border-radius:100px;padding:10px 20px;
+  font-size:0.82rem;font-weight:700;cursor:pointer;
+  transition:background .2s,transform .15s;font-family:'Inter',sans-serif;
+}
+.btn-wa-nav:hover{background:var(--wa-dark);transform:translateY(-1px)}
+.btn-wa-nav svg{width:17px;height:17px;flex-shrink:0}
+.nav-hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:6px;margin-left:12px}
+.nav-hamburger span{display:block;width:22px;height:2px;background:#333;border-radius:2px}
+
+/* HERO */
+#hero{margin-top:70px;position:relative;overflow:hidden;height:calc(100vh - 70px);min-height:500px}
+.hero-slides{display:flex;height:100%;transition:transform .7s cubic-bezier(.77,0,.175,1)}
+.hero-slide{min-width:100%;height:100%;position:relative;display:flex;align-items:flex-end;justify-content:flex-start;overflow:hidden}
+.hero-slide-img{position:absolute;inset:0;background-size:cover;background-position:center center;transition:transform 8s ease}
+.hero-slide.active .hero-slide-img{transform:scale(1.04)}
+.hero-slide-overlay{position:absolute;inset:0;background:linear-gradient(to right,rgba(0,0,0,.62) 0%,rgba(0,0,0,.18) 55%,transparent 100%)}
+.hero-slide-content{position:relative;z-index:2;padding:0 60px 80px;max-width:640px;color:#fff}
+.hero-promo-tag{
+  font-size:0.68rem;font-weight:800;letter-spacing:3px;text-transform:uppercase;
+  color:var(--accent);background:rgba(26,111,212,.18);border:1px solid rgba(26,111,212,.5);
+  padding:5px 14px;border-radius:100px;display:inline-block;margin-bottom:18px;
+}
+.hero-slide-content h2{font-size:clamp(2rem,4.5vw,3.6rem);font-weight:900;line-height:1.05;letter-spacing:-1.5px;margin-bottom:14px;text-shadow:0 2px 20px rgba(0,0,0,.25)}
+.hero-slide-content p{font-size:1.05rem;color:rgba(255,255,255,.88);margin-bottom:28px;line-height:1.6;font-weight:400}
+.hero-cta{
+  display:inline-flex;align-items:center;gap:10px;
+  background:var(--accent);color:#fff;font-size:0.9rem;font-weight:700;
+  padding:14px 26px;border-radius:100px;transition:background .2s,transform .15s;border:none;cursor:pointer;
+}
+.hero-cta:hover{background:var(--accent-dark);transform:translateY(-2px)}
+.hero-cta svg{width:18px;height:18px}
+.hero-dots{position:absolute;bottom:28px;left:60px;display:flex;gap:8px;z-index:10}
+.hero-dot{width:8px;height:8px;border-radius:100px;background:rgba(255,255,255,.35);cursor:pointer;transition:all .35s}
+.hero-dot.active{background:#fff;width:28px}
+.hero-arrow{
+  position:absolute;top:50%;transform:translateY(-50%);z-index:10;
+  background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.25);
+  color:#fff;width:48px;height:48px;border-radius:50%;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;transition:background .2s;font-size:1.1rem;
+}
+.hero-arrow:hover{background:rgba(255,255,255,.28)}
+.hero-arrow.prev{left:20px}
+.hero-arrow.next{right:20px}
+
+/* BRANDS */
+#brands{background:var(--gray-bg);border-top:1px solid var(--gray-mid);border-bottom:1px solid var(--gray-mid);height:52px;overflow:hidden;display:flex;align-items:center}
+.brands-track{display:flex;align-items:center;white-space:nowrap;animation:ticker 20s linear infinite}
+.brands-track span{font-size:0.75rem;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:#aaa;padding:0 44px;border-right:1px solid var(--gray-mid);flex-shrink:0}
+@keyframes ticker{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* SOBRE */
+#sobre{padding:90px 60px;display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;max-width:1200px;margin:0 auto}
+.sobre-text h2{font-size:2.1rem;font-weight:900;letter-spacing:-1px;margin-bottom:20px;line-height:1.1}
+.sobre-text p{font-size:0.95rem;color:var(--text-muted);line-height:1.85;margin-bottom:14px}
+.sobre-stats{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.stat-item{background:var(--gray-bg);border-radius:16px;padding:22px 20px}
+.stat-label{font-size:0.67rem;font-weight:700;text-transform:uppercase;letter-spacing:1.5px;color:var(--text-muted);margin-bottom:6px}
+.stat-val{font-size:1.9rem;font-weight:900;color:var(--accent);letter-spacing:-1px;line-height:1}
+.stat-val.sm{font-size:1.3rem}
+.stat-desc{font-size:0.77rem;color:var(--text-muted);margin-top:5px;line-height:1.4}
+
+/* MODELOS */
+#modelos{padding:80px 0;background:#fff}
+.modelos-head{display:flex;justify-content:space-between;align-items:flex-start;padding:0 60px;max-width:1400px;margin:0 auto 36px}
+.modelos-head h2{font-size:2.1rem;font-weight:900;letter-spacing:-1px;margin-bottom:10px}
+.modelos-garantia{margin-top:6px}
+.g-num{font-size:1.7rem;font-weight:900;color:var(--accent);line-height:1;letter-spacing:-1px}
+.g-desc{font-size:0.68rem;text-transform:uppercase;letter-spacing:1.5px;color:var(--text-muted);font-weight:700;margin-top:1px}
+.btn-ver{display:inline-flex;align-items:center;gap:8px;border:1.5px solid var(--gray-mid);border-radius:100px;padding:10px 22px;font-size:0.82rem;font-weight:600;color:#555;transition:all .2s}
+.btn-ver:hover{border-color:var(--accent);color:var(--accent)}
+
+/* carrossel wrapper */
+.modelos-wrap{position:relative;padding:0 60px;max-width:1400px;margin:0 auto}
+.modelos-track{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding-bottom:6px}
+.modelos-track::-webkit-scrollbar{display:none}
+
+/* CARD MOTO — fiel ao original */
+.moto-card{
+  flex:0 0 238px;border-radius:18px;
+  background:#fff;border:1.5px solid #ebebeb;
+  scroll-snap-align:start;
+  transition:box-shadow .25s,transform .25s,border-color .25s;
+  overflow:hidden;cursor:pointer;color:inherit;
+  display:flex;flex-direction:column;
+}
+.moto-card:hover{transform:translateY(-6px);box-shadow:0 18px 48px rgba(0,0,0,.1);border-color:var(--accent)}
+.moto-card-img-wrap{overflow:hidden;height:185px;background:var(--gray-bg)}
+.moto-card-img{width:100%;height:185px;object-fit:cover;transition:transform .4s}
+.moto-card:hover .moto-card-img{transform:scale(1.05)}
+.moto-card-body{padding:14px 15px 16px;display:flex;flex-direction:column;flex:1}
+.moto-card-title{font-size:0.97rem;font-weight:800;color:#111;margin-bottom:10px}
+.moto-specs-table{width:100%;border-collapse:collapse;border:1px solid #f0f0f0;border-radius:10px;overflow:hidden;margin-bottom:12px;font-size:0.75rem}
+.moto-specs-table tr{border-bottom:1px solid #f0f0f0}
+.moto-specs-table tr:last-child{border-bottom:none}
+.moto-specs-table td{padding:7px 10px}
+.moto-spec-lbl{color:#bbb;font-weight:700;text-transform:uppercase;letter-spacing:.6px;font-size:0.62rem}
+.moto-spec-v{color:#222;font-weight:700;text-align:right}
+.moto-price-wrap{margin-top:auto;padding-top:10px;border-top:1px solid #f0f0f0}
+.moto-price-from{font-size:0.62rem;font-weight:600;text-transform:uppercase;letter-spacing:.8px;color:#bbb;margin-bottom:2px}
+.moto-price{font-size:1.25rem;font-weight:900;color:var(--accent);letter-spacing:-.5px}
+
+/* setas carrossel */
+.c-seta{
+  position:absolute;top:44%;transform:translateY(-50%);
+  background:#fff;border:1.5px solid #e0e0e0;width:40px;height:40px;border-radius:50%;
+  cursor:pointer;display:flex;align-items:center;justify-content:center;
+  font-size:0.95rem;color:#444;z-index:5;transition:all .2s;
+  box-shadow:0 2px 10px rgba(0,0,0,.07);
+}
+.c-seta:hover{border-color:var(--accent);color:var(--accent)}
+.c-seta.left{left:10px}
+.c-seta.right{right:10px}
+
+/* CARACTERÍSTICAS */
+#caracteristicas{padding:88px 60px;background:var(--gray-bg);border-top:1px solid var(--gray-mid)}
+.caract-inner{max-width:1200px;margin:0 auto}
+.caract-head{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:48px}
+.caract-head h2{font-size:2.1rem;font-weight:900;letter-spacing:-1px}
+.caract-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.caract-card{background:#fff;border-radius:18px;padding:28px 22px;border:1.5px solid transparent;transition:border-color .2s,transform .2s}
+.caract-card:hover{border-color:var(--accent);transform:translateY(-4px)}
+.caract-icon{width:50px;height:50px;border-radius:13px;background:var(--accent-light);display:flex;align-items:center;justify-content:center;font-size:1.3rem;margin-bottom:16px}
+.caract-card h4{font-size:0.97rem;font-weight:800;margin-bottom:8px}
+.caract-card p{font-size:0.84rem;color:var(--text-muted);line-height:1.65}
+
+/* DEPOIMENTOS */
+#depoimentos{padding:88px 60px;background:#fff}
+.depo-inner{max-width:1200px;margin:0 auto}
+.depo-inner h2{font-size:2.1rem;font-weight:900;letter-spacing:-1px;margin-bottom:38px}
+.depo-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.depo-card{border-radius:20px;overflow:hidden;position:relative;min-height:390px}
+.depo-img{width:100%;height:100%;object-fit:cover;min-height:390px}
+.depo-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.82) 0%,rgba(0,0,0,.04) 52%,transparent 100%);display:flex;flex-direction:column;justify-content:flex-end;padding:26px 22px;color:#fff}
+.depo-stars{color:var(--accent);font-size:0.95rem;margin-bottom:7px;letter-spacing:2px}
+.depo-name{font-size:1.02rem;font-weight:800;margin-bottom:8px}
+.depo-text{font-size:0.83rem;line-height:1.65;color:rgba(255,255,255,.88)}
+
+/* FAQ */
+#faq{padding:88px 60px;background:var(--gray-bg);border-top:1px solid var(--gray-mid)}
+.faq-inner{max-width:760px;margin:0 auto}
+.faq-inner h2{font-size:2.1rem;font-weight:900;letter-spacing:-1px;margin-bottom:34px;text-align:center}
+.faq-item{background:#fff;border-radius:13px;margin-bottom:10px;overflow:hidden;border:1.5px solid transparent;transition:border-color .2s}
+.faq-item.open{border-color:var(--accent)}
+.faq-q{padding:17px 20px;font-weight:700;font-size:0.93rem;cursor:pointer;display:flex;justify-content:space-between;align-items:center;transition:background .15s;user-select:none}
+.faq-q:hover{background:var(--gray-bg)}
+.faq-toggle{width:26px;height:26px;border-radius:50%;background:var(--accent-light);color:var(--accent);display:flex;align-items:center;justify-content:center;font-size:1rem;font-weight:900;flex-shrink:0;transition:transform .3s,background .2s}
+.faq-item.open .faq-toggle{transform:rotate(45deg);background:var(--accent);color:#fff}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .4s ease}
+.faq-a-inner{padding:0 20px 17px;font-size:0.88rem;color:var(--text-muted);line-height:1.75}
+.faq-item.open .faq-a{max-height:300px}
+
+/* FOOTER */
+footer{background:#111;color:#ccc;padding:68px 60px 28px}
+.footer-inner{max-width:1200px;margin:0 auto}
+.footer-top{display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:60px;margin-bottom:48px}
+.footer-logo-text{font-size:1.5rem;font-weight:900;color:#fff;letter-spacing:-1px;margin-bottom:10px}
+.footer-logo-text em{color:var(--accent);font-style:normal}
+.footer-email{color:var(--accent);font-size:0.85rem;display:inline-block;margin-bottom:10px}
+.footer-desc{font-size:0.84rem;color:#666;line-height:1.8}
+.footer-col h4{font-size:0.68rem;font-weight:800;text-transform:uppercase;letter-spacing:2px;color:#fff;margin-bottom:16px}
+.footer-col address{font-style:normal;font-size:0.84rem;color:#666;line-height:1.95}
+.footer-col a{color:var(--accent);font-size:0.83rem;display:inline-block;margin-top:8px;transition:opacity .2s}
+.footer-col a:hover{opacity:.75}
+.footer-bottom{border-top:1px solid #222;padding-top:20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
+.footer-bottom p{font-size:0.77rem;color:#3a3a3a}
+
+/* WA FLOAT */
+#wa-float{position:fixed;bottom:26px;right:26px;z-index:990;background:var(--wa);color:#fff;width:60px;height:60px;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 24px rgba(37,211,102,.45);transition:transform .2s,box-shadow .2s}
+#wa-float:hover{transform:scale(1.1);box-shadow:0 8px 32px rgba(37,211,102,.6)}
+#wa-float svg{width:28px;height:28px}
+
+/* RESPONSIVE */
+@media(max-width:1024px){
+  #navbar{padding:0 24px}
+  #sobre{padding:60px 24px;gap:40px}
+  .modelos-head,.modelos-wrap{padding-left:24px;padding-right:24px}
+  #caracteristicas,#depoimentos,#faq,footer{padding-left:24px;padding-right:24px}
+  .caract-grid{grid-template-columns:1fr 1fr}
+  .footer-top{grid-template-columns:1fr 1fr;gap:40px}
+}
+@media(max-width:768px){
+  .nav-links{display:none}
+  .nav-hamburger{display:flex}
+  #navbar{padding:0 18px;gap:16px}
+  .hero-slide-content{padding:0 24px 70px}
+  .hero-slide-content h2{font-size:1.85rem;letter-spacing:-1px}
+  .hero-dots{left:24px}
+  #sobre{grid-template-columns:1fr;gap:30px;padding:50px 20px}
+  .sobre-stats{grid-template-columns:1fr 1fr}
+  .modelos-head{flex-direction:column;gap:14px;padding:0 18px}
+  .modelos-wrap{padding:0 18px}
+  .moto-card{flex:0 0 205px}
+  .caract-grid{grid-template-columns:1fr}
+  .caract-head{flex-direction:column;gap:14px}
+  .depo-grid{grid-template-columns:1fr}
+  .footer-top{grid-template-columns:1fr;gap:32px}
+}
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav id="navbar">
+  <a href="#" style="display:flex;align-items:center">
+    <span class="nav-logo-text">e<em>-mood</em></span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#modelos">Modelos</a></li>
+    <li><a href="#caracteristicas">Características</a></li>
+    <li><a href="#depoimentos">Pós Venda</a></li>
+    <li><a href="#">Blog</a></li>
+    <li><a href="#sobre">Nossa História</a></li>
+    <li><a href="#faq">Contato</a></li>
+  </ul>
+  <div class="nav-right">
+    <a href="https://wa.me/5511921642578?text=Ol%C3%A1%2C%20estava%20no%20site%20oficial%20da%20E-mood%20e%20gostaria%20de%20algumas%20informa%C3%A7%C3%B5es%20sobre%20seus%20produtos" target="_blank" class="btn-wa-nav">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+      WhatsApp
+    </a>
+    <div class="nav-hamburger"><span></span><span></span><span></span></div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-slides" id="heroSlides">
+    <div class="hero-slide active">
+      <div class="hero-slide-img" style="background-image:url('https://bxvusmkvejtlngheqnbo.supabase.co/storage/v1/object/public/banners/06b28e8a-3032-49e1-9e3f-53d08ebf4b54.webp')"></div>
+      <div class="hero-slide-overlay"></div>
+      <div class="hero-slide-content">
+        <div class="hero-promo-tag">Mobilidade Elétrica</div>
+        <h2>A tendência que virou realidade</h2>
+        <p>A revolução na sua mobilidade urbana chegou em grande estilo!</p>
+        <a href="https://wa.me/5511921642578?text=Ol%C3%A1%2C%20estava%20no%20site%20da%20e-mood%20e%20gostaria%20de%20mais%20informa%C3%A7%C3%B5es%20sobre%20um%20modelo%0A%0A" target="_blank" class="hero-cta">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+          Fale com nosso time de especialistas
+        </a>
+      </div>
+    </div>
+    <div class="hero-slide">
+      <div class="hero-slide-img" style="background-image:url('https://bxvusmkvejtlngheqnbo.supabase.co/storage/v1/object/public/banners/c4ae6edc-c947-4eb0-ac9a-c68bdbbe2c43.webp')"></div>
+      <div class="hero-slide-overlay"></div>
+      <div class="hero-slide-content">
+        <div class="hero-promo-tag">Sustentabilidade</div>
+        <h2>Liberdade e Modernidade</h2>
+        <p>Leve mais economia e sustentabilidade para sua vida!</p>
+        <a href="https://wa.me/5511921642578" target="_blank" class="hero-cta">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+          Fale com nosso time de especialistas
+        </a>
+      </div>
+    </div>
+    <div class="hero-slide">
+      <div class="hero-slide-img" style="background-image:url('https://bxvusmkvejtlngheqnbo.supabase.co/storage/v1/object/public/banners/18210d32-3fe4-4182-aba6-c72ae2c5f444.webp')"></div>
+      <div class="hero-slide-overlay"></div>
+      <div class="hero-slide-content">
+        <div class="hero-promo-tag">Promoção</div>
+        <h2>MC X11 Mini 1000W</h2>
+        <p>Mais liberdade. Menos custos.</p>
+        <a href="https://wa.me/5511921642578" target="_blank" class="hero-cta">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+          Fale com nosso time de especialistas
+        </a>
+      </div>
+    </div>
+  </div>
+  <button class="hero-arrow prev" onclick="heroSlide(-1)">&#8592;</button>
+  <button class="hero-arrow next" onclick="heroSlide(1)">&#8594;</button>
+  <div class="hero-dots" id="heroDots">
+    <div class="hero-dot active" onclick="heroGoTo(0)"></div>
+    <div class="hero-dot" onclick="heroGoTo(1)"></div>
+    <div class="hero-dot" onclick="heroGoTo(2)"></div>
+  </div>
+</section>
+
+<!-- BRANDS TICKER -->
+<div id="brands">
+  <div class="brands-track">
+    <span>Kappak</span><span>Ventane Motors</span><span>Moto Chefe</span><span>Kappak</span><span>Ventane Motors</span><span>Moto Chefe</span><span>Kappak</span><span>Ventane Motors</span><span>Moto Chefe</span><span>Kappak</span><span>Ventane Motors</span><span>Moto Chefe</span><span>Kappak</span><span>Ventane Motors</span><span>Moto Chefe</span><span>Kappak</span><span>Ventane Motors</span><span>Moto Chefe</span>
+  </div>
+</div>
+
+<!-- SOBRE NÓS -->
+<section id="sobre">
+  <div class="sobre-text">
+    <h2>Sobre Nós</h2>
+    <p>Com quase 5 anos de atuação, nossa concessionária, com matriz em Itu e unidade em Sorocaba, se destaca pelo atendimento completo.</p>
+    <p>Oferecemos entregas em até 400 km e contamos com um serviço de pós-venda dedicado, com canal exclusivo de WhatsApp e suporte para manutenções, revisões e personalizações.</p>
+  </div>
+  <div class="sobre-stats">
+    <div class="stat-item">
+      <div class="stat-label">Entregas grátis até</div>
+      <div class="stat-val">200km</div>
+      <div class="stat-desc">do nosso ponto de venda mais próximo</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-label">Pós venda</div>
+      <div class="stat-val sm">especializado</div>
+      <div class="stat-desc">com canal exclusivo</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-label">+ de</div>
+      <div class="stat-val">2500</div>
+      <div class="stat-desc">motos vendidas</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-label">Serviço de personalização</div>
+      <div class="stat-val sm">exclusiva</div>
+      <div class="stat-desc"></div>
+    </div>
+  </div>
+</section>
+
+<!-- MODELOS -->
+<section id="modelos">
+  <div class="modelos-head">
+    <div>
+      <h2>Modelos</h2>
+      <div class="modelos-garantia">
+        <div class="g-num">12 meses</div>
+        <div class="g-desc">De garantia</div>
+      </div>
+    </div>
+    <a href="#" class="btn-ver">Veja &#8594;</a>
+  </div>
+  <div class="modelos-wrap">
+    <button class="c-seta left" onclick="scrollMoto(-1)">&#8592;</button>
+    <div class="modelos-track" id="motoTrack">
+
+      <a class="moto-card" href="#">
+        <div class="moto-card-img-wrap"><img class="moto-card-img" src="https://bxvusmkvejtlngheqnbo.supabase.co/storage/v1/object/public/products/4d079ace-ed54-4fcc-8826-527a3e12fd03.webp" alt="KN8 1000W" loading="lazy"></div>
+        <div class="moto-card-body">
+          <div class="moto-card-title">KN8 1000W</div>
+          <table class="moto-specs-table"><tbody>
+            <tr><td class="moto-spec-lbl">aceleração</td><td class="moto-spec-v">32km/h</td></tr>
+            <tr><td class="moto-spec-lbl">autonomia</td><td class="moto-spec-v">até 50km</td></tr>
+            <tr><td class="moto-spec-lbl">potência</td><td class="moto-spec-v">1000w</td></tr>
+          </tbody></table>
+          <div class="moto-price-wrap"><div class="moto-price-from">A partir de</div><div class="moto-price">R$ 9.500,00</div></div>
+        </div>
+      </a>
+
+      <a class="moto-card" href="#">
+        <div class="moto-card-img-wrap"><img class="moto-card-img" src="https://bxvusmkvejtlngheqnbo.supabase.co/storage/v1/object/public/products/f1b2ffb4-9c3b-488f-a55c-65f107123e4d.webp" alt="X11 2000w" loading="lazy"></div>
+        <div class="moto-card-body">
+          <div class="moto-card-title">X11 2000w</div>
+          <table class="moto-specs-table"><tbody>
+            <tr><td class="moto-spec-lbl">aceleração</td><td class="moto-spec-v">até 50km/h</td></tr>
+            <tr><td class="moto-spec-lbl">autonomia</td><td class="moto-spec-v">até 45 KM</td></tr>
+            <tr><td class="moto-spec-lbl">potência</td><td class="moto-spec-v">2000w</td></tr>
+          </tbody></table>
+          <div class="moto-price-wrap"><div class="moto-price-from">A partir de</div><div class="moto-price">R$ 9.700,00</div></div>
+        </div>
+      </a>
+
+      <a class="moto-card" href="#">
+        <div class="moto-card-img-wrap"><img class="moto-card-img" src="https://bxvusmkvejtlngheqnbo.supabase.co/storage/v1/object/public/products/9dd2bacf-3c90-4930-9765-cd0ee34b6ab9.webp" alt="X12 1000w" loading="lazy"></div>
+        <div class="moto-card-body">
+          <div class="moto-card-title">X12 1000w</div>
+          <table class="moto-specs-table"><tbody>
+            <tr><td class="moto-spec-lbl">aceleração</td><td class="moto-spec-v">32KM/h</td></tr>
+            <tr><td class="moto-spec-lbl">autonomia</td><td class="moto-spec-v">até 50 KM</td></tr>
+            <tr><td class="moto-spec-lbl">potência</td><td class="moto-spec-v">1000w</td></tr>
+          </tbody></table>
+          <div class="moto-price-wrap"><div class="moto-price-from">A partir de</div><div class="moto-price">R$ 5.996,00</div></div>
+        </div>
+      </a>
+
+      <a class="moto-card" href="#">
+        <div class="moto-card-img-wrap"><img class="moto-card-img" src="https://bxvusmkvejtlngheqnbo.supabase.co/storage/v1/object/public/products/73edfa9e-20d8-4092-9b32-d0c234c03d1c.webp" alt="S8 3000w" loading="lazy"></div>
+        <div class="moto-card-body">
+          <div class="moto-card-title">S8 3000w</div>
+          <table class="moto-specs-table"><tbody>
+            <tr><td class="moto-spec-lbl">aceleração</td><td class="moto-spec-v">até 50km/h</td></tr>
+            <tr><td class="moto-spec-lbl">autonomia</td><td class="moto-spec-v">Até 50 km</td></tr>
+            <tr><td class="moto-spec-lbl">potência</td><td class="moto-spec-v">3000w</td></tr>
+          </tbody></table>
+          <div class="moto-price-wrap"><div class="moto-price-from">A partir de</div><div class="moto-price">R$ 11.156,00</div></div>
+        </div>
+      </a>
+
+      <a class="moto-card" href="#">
+        <div class="moto-card-img-wrap"><img class="moto-card-img" src="https://bxvusmkvejtlngheqnbo.supabase.co/storage/v1/object/public/products/33521631-395b-40f5-bff0-076489d6389a.webp" alt="AIMA SOLO" loading="lazy"></div>
+        <div class="moto-card-body">
+          <div class="moto-card-title">AIMA SOLO</div>
+          <table class="moto-specs-table"><tbody>
+            <tr><td class="moto-spec-lbl">aceleração</td><td class="moto-spec-v">até 70km/h</td></tr>
+            <tr><td class="moto-spec-lbl">autonomia</td><td class="moto-spec-v">Até 60 km</td></tr>
+            <tr><td class="moto-spec-lbl">potência</td><td class="moto-spec-v">2500w</td></tr>
+          </tbody></table>
+          <div class="moto-price-wrap"><div class="moto-price-from">A partir de</div><div class="moto-price">R$ 16.990,00</div></div>
+        </div>
+      </a>
+
+      <a class="moto-card" href="#">
+        <div class="moto-card-img-wrap"><img class="moto-card-img" src="https://bxvusmkvejtlngheqnbo.supabase.co/storage/v1/object/public/products/8aec8b75-e3dd-4638-bd7d-20625b85e06f.webp" alt="SUPER JOY 800W" loading="lazy"></div>
+        <div class="moto-card-body">
+          <div class="moto-card-title">SUPER JOY 800W</div>
+          <table class="moto-specs-table"><tbody>
+            <tr><td class="moto-spec-lbl">aceleração</td><td class="moto-spec-v">32km/h</td></tr>
+            <tr><td class="moto-spec-lbl">autonomia</td><td class="moto-spec-v">Até 45 km</td></tr>
+            <tr><td class="moto-spec-lbl">potência</td><td class="moto-spec-v">800w</td></tr>
+          </tbody></table>
+          <div class="moto-price-wrap"><div class="moto-price-from">A partir de</div><div class="moto-price">R$ 5.299,00</div></div>
+        </div>
+      </a>
+
+      <a class="moto-card" href="#">
+        <div class="moto-card-img-wrap"><img class="moto-card-img" src="https://bxvusmkvejtlngheqnbo.supabase.co/storage/v1/object/public/products/3ced5a28-9394-48e1-9b1d-7aa8a4d4ee3b.webp" alt="Ventane Roma" loading="lazy"></div>
+        <div class="moto-card-body">
+          <div class="moto-card-title">Ventane Roma</div>
+          <table class="moto-specs-table"><tbody>
+            <tr><td class="moto-spec-lbl">aceleração</td><td class="moto-spec-v">até 70km/h</td></tr>
+            <tr><td class="moto-spec-lbl">autonomia</td><td class="moto-spec-v">Até 60km</td></tr>
+            <tr><td class="moto-spec-lbl">potência</td><td class="moto-spec-v">3000w</td></tr>
+          </tbody></table>
+          <div class="moto-price-wrap"><div class="moto-price-from">A partir de</div><div class="moto-price">R$ 13.990,00</div></div>
+        </div>
+      </a>
+
+      <a class="moto-card" href="#">
+        <div class="moto-card-img-wrap"><img class="moto-card-img" src="https://bxvusmkvejtlngheqnbo.supabase.co/storage/v1/object/public/products/089f7077-0ca5-404f-95e0-f386df19d9ea-1748012790049-0.webp" alt="T2 800W" loading="lazy"></div>
+        <div class="moto-card-body">
+          <div class="moto-card-title">T2 800W</div>
+          <table class="moto-specs-table"><tbody>
+            <tr><td class="moto-spec-lbl">aceleração</td><td class="moto-spec-v">32KM/h</td></tr>
+            <tr><td class="moto-spec-lbl">autonomia</td><td class="moto-spec-v">até 50 KM</td></tr>
+            <tr><td class="moto-spec-lbl">potência</td><td class="moto-spec-v">800W</td></tr>
+          </tbody></table>
+          <div class="moto-price-wrap"><div class="moto-price-from">A partir de</div><div class="moto-price">R$ 5.700,00</div></div>
+        </div>
+      </a>
+
+      <a class="moto-card" href="#">
+        <div class="moto-card-img-wrap"><img class="moto-card-img" src="https://bxvusmkvejtlngheqnbo.supabase.co/storage/v1/object/public/products/5730a324-2b72-46b1-8456-789423a43a41-1748272506790-0.webp" alt="X11 Mini 1000W" loading="lazy"></div>
+        <div class="moto-card-body">
+          <div class="moto-card-title">X11 Mini 1000W</div>
+          <table class="moto-specs-table"><tbody>
+            <tr><td class="moto-spec-lbl">aceleração</td><td class="moto-spec-v">32KM/h</td></tr>
+            <tr><td class="moto-spec-lbl">autonomia</td><td class="moto-spec-v">até 50 KM</td></tr>
+            <tr><td class="moto-spec-lbl">potência</td><td class="moto-spec-v">1000w</td></tr>
+          </tbody></table>
+          <div class="moto-price-wrap"><div class="moto-price-from">A partir de</div><div class="moto-price">R$ 6.850,00</div></div>
+        </div>
+      </a>
+
+      <a class="moto-card" href="#">
+        <div class="moto-card-img-wrap"><img class="moto-card-img" src="https://bxvusmkvejtlngheqnbo.supabase.co/storage/v1/object/public/products/33521631-395b-40f5-bff0-076489d6389a.webp" alt="KMW 1000" loading="lazy"></div>
+        <div class="moto-card-body">
+          <div class="moto-card-title">KMW 1000</div>
+          <table class="moto-specs-table"><tbody>
+            <tr><td class="moto-spec-lbl">aceleração</td><td class="moto-spec-v">32km/h</td></tr>
+            <tr><td class="moto-spec-lbl">autonomia</td><td class="moto-spec-v">Até 50 km</td></tr>
+            <tr><td class="moto-spec-lbl">potência</td><td class="moto-spec-v">1000w</td></tr>
+          </tbody></table>
+          <div class="moto-price-wrap"><div class="moto-price-from">A partir de</div><div class="moto-price">R$ 9.500,00</div></div>
+        </div>
+      </a>
+
+      <a class="moto-card" href="#">
+        <div class="moto-card-img-wrap"><img class="moto-card-img" src="https://bxvusmkvejtlngheqnbo.supabase.co/storage/v1/object/public/products/1dfa9983-4bfa-4371-b29f-9bf42c2c459c.webp" alt="Mia 1000w" loading="lazy"></div>
+        <div class="moto-card-body">
+          <div class="moto-card-title">Mia 1000w</div>
+          <table class="moto-specs-table"><tbody>
+            <tr><td class="moto-spec-lbl">aceleração</td><td class="moto-spec-v">32KM/h</td></tr>
+            <tr><td class="moto-spec-lbl">autonomia</td><td class="moto-spec-v">até 40 KM</td></tr>
+            <tr><td class="moto-spec-lbl">potência</td><td class="moto-spec-v">1000w</td></tr>
+          </tbody></table>
+          <div class="moto-price-wrap"><div class="moto-price-from">A partir de</div><div class="moto-price">R$ 11.990,00</div></div>
+        </div>
+      </a>
+
+      <a class="moto-card" href="#">
+        <div class="moto-card-img-wrap"><img class="moto-card-img" src="https://bxvusmkvejtlngheqnbo.supabase.co/storage/v1/object/public/products/b53e5774-218e-4cb2-b33e-c7e68b52d4ff.webp" alt="X11 1000w" loading="lazy"></div>
+        <div class="moto-card-body">
+          <div class="moto-card-title">X11 1000w</div>
+          <table class="moto-specs-table"><tbody>
+            <tr><td class="moto-spec-lbl">aceleração</td><td class="moto-spec-v">32KM/h</td></tr>
+            <tr><td class="moto-spec-lbl">autonomia</td><td class="moto-spec-v">até 50 KM</td></tr>
+            <tr><td class="moto-spec-lbl">potência</td><td class="moto-spec-v">1000w</td></tr>
+          </tbody></table>
+          <div class="moto-price-wrap"><div class="moto-price-from">A partir de</div><div class="moto-price">R$ 7.500,00</div></div>
+        </div>
+      </a>
+
+    </div>
+    <button class="c-seta right" onclick="scrollMoto(1)">&#8594;</button>
+  </div>
+</section>
+
+<!-- CARACTERÍSTICAS -->
+<section id="caracteristicas">
+  <div class="caract-inner">
+    <div class="caract-head">
+      <h2>Características</h2>
+      <a href="#" class="btn-ver">Veja &#8594;</a>
+    </div>
+    <div class="caract-grid">
+      <div class="caract-card"><div class="caract-icon">⚡</div><h4>Motor Elétrico Potente</h4><p>Motores de alta performance com até 3000W de potência para qualquer terreno urbano.</p></div>
+      <div class="caract-card"><div class="caract-icon">🔋</div><h4>Bateria de Longa Duração</h4><p>Autonomia de até 60km por carga, ideal para o dia a dia na cidade com tranquilidade.</p></div>
+      <div class="caract-card"><div class="caract-icon">🌿</div><h4>Zero Emissões</h4><p>Mobilidade 100% elétrica, contribuindo para um futuro mais sustentável e econômico.</p></div>
+      <div class="caract-card"><div class="caract-icon">🛠️</div><h4>Pós-Venda Dedicado</h4><p>Canal exclusivo no WhatsApp para atendimento, manutenções, revisões e personalizações.</p></div>
+      <div class="caract-card"><div class="caract-icon">📦</div><h4>Entrega até 400km</h4><p>Entregamos sua moto elétrica em até 400km, gratuidade para os primeiros 200km.</p></div>
+      <div class="caract-card"><div class="caract-icon">🏆</div><h4>12 Meses de Garantia</h4><p>Todos os modelos incluem 12 meses de garantia completa para a sua tranquilidade.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- DEPOIMENTOS -->
+<section id="depoimentos">
+  <div class="depo-inner">
+    <h2>Depoimentos</h2>
+    <div class="depo-grid">
+      <div class="depo-card">
+        <img class="depo-img" src="https://bxvusmkvejtlngheqnbo.supabase.co/storage/v1/object/public/depoimento/89fc682d-193c-41dc-bed5-e7e70c87f7e5.webp" alt="Gilvan Erlacher" loading="lazy">
+        <div class="depo-overlay">
+          <div class="depo-stars">★★★★★</div>
+          <div class="depo-name">Gilvan Erlacher</div>
+          <div class="depo-text">Podem ir lá na loja comprar a sua scooter! Vc será muito bem recebido, atendido e sairá de lá satisfeito, pois além do bom atendimento, de conhecer muito o produto que vendem, vc ainda escolhe tomar um café, água ou até uma cerveja gelada! Parabéns!!! Compramos uma X11 e estamos muito felizes! Obrigado Enrico e Fernando. Vocês são nota 10!</div>
+        </div>
+      </div>
+      <div class="depo-card">
+        <img class="depo-img" src="https://bxvusmkvejtlngheqnbo.supabase.co/storage/v1/object/public/depoimento/d91447af-88a1-4670-a41a-f45132079aee.webp" alt="Jullya Witoria" loading="lazy">
+        <div class="depo-overlay">
+          <div class="depo-stars">★★★★★</div>
+          <div class="depo-name">Jullya Witoria</div>
+          <div class="depo-text">Agora consigo ir almoçar em casa, levo 10 minutinhos, posso ir pra todo lugar e levar alguém comigo. Amei muito, muito obrigada pela paciência e todo cuidado comigo, tô muito satisfeita, que Deus abençoe todos vocês</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+  <div class="faq-inner">
+    <h2>FAQ</h2>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">Preciso de Habilitação?<div class="faq-toggle">+</div></div>
+      <div class="faq-a"><div class="faq-a-inner">Motos elétricas com potência até 1000W e velocidade máxima de 32 km/h são classificadas como ciclomotores e não exigem habilitação no Brasil. Para modelos acima disso, é necessária a CNH categoria A.</div></div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">Vocês têm assistência técnica?<div class="faq-toggle">+</div></div>
+      <div class="faq-a"><div class="faq-a-inner">Sim! Contamos com um serviço de pós-venda dedicado com canal exclusivo de WhatsApp para atendimento rápido. Realizamos manutenções, revisões e personalizações nas nossas unidades de Itu e Sorocaba.</div></div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">Vocês fazem entrega?<div class="faq-toggle">+</div></div>
+      <div class="faq-a"><div class="faq-a-inner">Sim! Entregamos gratuitamente em até 200km do nosso ponto de venda mais próximo. Também realizamos entregas em até 400km com frete a consultar.</div></div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">Fazem financiamento?<div class="faq-toggle">+</div></div>
+      <div class="faq-a"><div class="faq-a-inner">Sim, trabalhamos com diversas opções de financiamento para facilitar a aquisição da sua moto elétrica. Entre em contato com nossa equipe pelo WhatsApp para simular as melhores condições.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div>
+        <div class="footer-logo-text">e<em>-mood</em></div>
+        <a href="mailto:contato@e-mood.com.br" class="footer-email">contato@e-mood.com.br</a>
+        <p class="footer-desc">Concessionária especializada em mobilidade elétrica com quase 5 anos de experiência, com matriz em Itu e unidade em Sorocaba.</p>
+      </div>
+      <div class="footer-col">
+        <h4>ITU — Matriz</h4>
+        <address>Av. José Augusto Pickardt, 195<br>Itu Novo Centro, Itu — SP<br>(11) 4025-4013</address>
+        <a href="https://www.google.com.br/maps/place/E-mood+Mobilidade+El%C3%A9trica/@-23.2734758,-47.2902395,17z" target="_blank">Ver no mapa &#8594;</a>
+      </div>
+      <div class="footer-col">
+        <h4>Sorocaba</h4>
+        <address>Av. Antônio Carlos Cômitre, 104<br>Parque Campolim — Sorocaba — SP<br>(15) 3342-0392</address>
+        <a href="https://www.google.com.br/maps/place/E-mood+mobilidade+el%C3%A9trica+Sorocaba" target="_blank">Ver no mapa &#8594;</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2024 E-Mood Mobilidade Elétrica. Todos os direitos reservados.</p>
+      <p>Desenvolvido com ♥</p>
+    </div>
+  </div>
+</footer>
+
+<!-- WA FLOAT -->
+<a id="wa-float" href="https://wa.me/5511921642578?text=Ol%C3%A1%2C%20estava%20no%20site%20oficial%20da%20E-mood" target="_blank">
+  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+</a>
+
+<!-- FRAUD ALERT -->
+<div id="fraudAlert" style="position:fixed;bottom:2rem;right:2rem;z-index:9999;width:318px;background:#fff;border-radius:14px;box-shadow:0 8px 40px rgba(0,0,0,.22);overflow:hidden;font-family:'Inter',sans-serif;animation:sldUp .4s ease">
+<style>@keyframes sldUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}@keyframes blnk{0%,100%{opacity:1}50%{opacity:.4}}</style>
+<div style="background:#cc0000;padding:13px 16px;display:flex;align-items:center;gap:11px;position:relative">
+  <span style="font-size:1.9rem;animation:blnk 1s infinite;flex-shrink:0">🚨</span>
+  <div style="font-size:.95rem;font-weight:900;color:#fff;text-transform:uppercase;line-height:1.2;letter-spacing:.5px">Golpe do Falso<br>Funcionário</div>
+  <button onclick="document.getElementById('fraudAlert').style.display='none'" style="position:absolute;top:8px;right:10px;background:rgba(255,255,255,.2);border:none;color:#fff;width:24px;height:24px;border-radius:50%;cursor:pointer;font-size:.9rem;font-weight:700;display:flex;align-items:center;justify-content:center">✕</button>
+</div>
+<div style="padding:13px 16px;font-size:.79rem;color:#333;line-height:1.6">
+  <p style="margin-bottom:9px">Criminosos têm usado fotos, nomes e informações cadastrais para aplicar golpes. A E-Mood <strong>NÃO</strong> atende as Regiões Norte, Nordeste, Centro Oeste e Sul. Para Sudeste consulte disponibilidade.</p>
+  <div style="display:flex;gap:7px;margin-bottom:5px;align-items:flex-start"><span>✅</span><span>ACEITAMOS PIX SOMENTE nos CNPJs da E-Mood Mobilidade Elétrica</span></div>
+  <div style="display:flex;gap:7px;margin-bottom:5px;align-items:flex-start"><span>🚫</span><span>Não enviamos vídeos gravados</span></div>
+  <div style="display:flex;gap:7px;margin-bottom:10px;align-items:flex-start"><span>🚫</span><span>Não trabalhamos com Boleto Bancário</span></div>
+  <p style="font-weight:700;color:#cc0000;margin-bottom:10px">Só realize pagamento após ter certeza que está negociando com a própria empresa.</p>
+  <div style="background:#f7f7f7;border-radius:8px;padding:10px 12px;font-size:.77rem;color:#555;line-height:1.75">
+    <strong style="color:#111;display:block;margin-bottom:3px">Dúvidas? Ligue para:</strong>
+    (11) 4025-4013 loja Itu<br>(15) 3342-0392 loja Sorocaba<br>contato@e-mood.com.br
+  </div>
+  <p style="margin-top:9px;font-size:.74rem;color:#aaa;text-align:right">Att, Equipe E-Mood</p>
+</div>
+</div>
+
+<script>
+// Hero Slider
+let hIdx=0,hTotal=3,hTimer;
+function heroUpdate(){
+  document.getElementById('heroSlides').style.transform=`translateX(-${hIdx*100}%)`;
+  document.querySelectorAll('.hero-dot').forEach((d,i)=>d.classList.toggle('active',i===hIdx));
+  document.querySelectorAll('.hero-slide').forEach((s,i)=>s.classList.toggle('active',i===hIdx));
+}
+function heroSlide(d){hIdx=(hIdx+d+hTotal)%hTotal;heroUpdate();clearInterval(hTimer);hTimer=setInterval(()=>heroSlide(1),5500)}
+function heroGoTo(n){hIdx=n;heroUpdate();clearInterval(hTimer);hTimer=setInterval(()=>heroSlide(1),5500)}
+hTimer=setInterval(()=>heroSlide(1),5500);
+
+// Moto Carousel
+function scrollMoto(d){document.getElementById('motoTrack').scrollBy({left:d*260,behavior:'smooth'})}
+
+// FAQ
+function toggleFaq(el){
+  const item=el.parentElement,isOpen=item.classList.contains('open');
+  document.querySelectorAll('.faq-item').forEach(i=>i.classList.remove('open'));
+  if(!isOpen)item.classList.add('open');
+}
+
+// Navbar shadow on scroll
+window.addEventListener('scroll',()=>{
+  document.getElementById('navbar').style.boxShadow=window.scrollY>10?'0 2px 20px rgba(0,0,0,.07)':'none';
+});
+</script>
+</body>
+</html>
